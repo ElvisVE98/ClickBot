@@ -1,0 +1,16 @@
+
+
+.data-table .col-producto-nombre {
+    width: 70%; 
+}
+
+.data-table .col-producto-precio {
+    width: 30%; 
+}
+
+.price-cell {
+    font-weight: 600;
+    color: var(--color-text);
+    text-align: right;
+    font-size: 1.05em;
+}

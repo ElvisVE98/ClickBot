@@ -1,0 +1,279 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Clickbot | Software de Gestión de Inventario con IA para Pymes</title>
+    
+    <meta name="description" content="Clickbot es el software de gestión de inventario e inteligencia de negocios que reemplaza a Excel. Optimiza tu stock, predice ventas con IA (Gemini) y centraliza tus proveedores en una sola plataforma.">
+    
+    <meta property="og:title" content="Clickbot: Adiós al Excel, Hola a la IA de Inventarios">
+    <meta property="og:description" content="Software de gestión de stock y predicción de ventas para empresas en crecimiento. Prueba nuestra demo.">
+    
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="icon" type="image/png" href="{% static 'img/logopestaña.png' %}">
+    <link rel="stylesheet" href="{% static 'styles/casa.css' %}">
+    
+    <link rel="canonical" href="https://clickbot.store/" />
+</head>
+
+<body id="page-top">
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#page-top">
+                <img src="{% static 'img/logo2.png' %}" alt="Logo Clickbot" class="nav-logo">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto py-4 py-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#soluciones">Soluciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#transformacion">Transformación</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#equipo">Equipo</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="nav-link btn-login" href="{% url 'login' %}">Iniciar Sesión</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-inner">
+                
+                <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1920&auto=format&fit=crop')">
+                    <div class="carousel-overlay"></div>
+                    <div class="container h-100">
+                        <div class="row h-100 align-items-center justify-content-center text-center">
+                            <div class="col-lg-10 hero-caption">
+                                <h1>El caos de Excel se convierte en <span class="highlight">predicciones inteligentes</span></h1>
+                                <p>Impulsa tus ventas centralizando tu inventario con nuestra plataforma moderna.</p>
+                                
+                                  <button class="btn btn-cta" data-bs-toggle="modal" data-bs-target="#contactModal">Contáctanos</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1920&auto=format&fit=crop')">
+                    <div class="carousel-overlay"></div>
+                    <div class="container h-100">
+                        <div class="row h-100 align-items-center justify-content-center text-center">
+                            <div class="col-lg-10 hero-caption">
+                                <h1>Potenciado con <span class="highlight">Gemini AI</span></h1>
+                                <p>Realiza consultas en lenguaje natural: "¿Cómo van las ventas hoy?" y obtén respuestas al instante.</p>
+                                <button class="btn btn-cta" data-bs-toggle="modal" data-bs-target="#contactModal">Contáctanos</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="section-padding" id="soluciones">
+        <div class="container">
+            <div class="section-title">
+                <h2>Software de Control  con IA</h2>
+                <p class="text-muted mt-3">Resolvemos los dolores reales de la gestión manual</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fas fa-database"></i></div>
+                        <h4>Gestión Centralizada</h4>
+                        <p class="text-muted">Inventario y ventas en una base de datos <strong>SQL</strong> robusta (PostgreSQL). Evita errores de descentralización y archivos duplicados.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                        <h4>IA Predictiva</h4>
+                        <p class="text-muted">Integramos <strong>Gemini AI</strong> para analizar tendencias y generar alertas de stock, evitando pérdidas por quiebres o sobrestock.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h4>Dashboard Metabase</h4>
+                        <p class="text-muted">Visualización de datos en tiempo real. Gráficos interactivos de ventas totales y productos más vendidos sin recargar Excels.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-dark-section" id="transformacion">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color:#fff;">Evolución Digital</h2>
+                <p class="text-white-50 mt-3">El cambio que tu Pyme necesita</p>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="comparison-card">
+                        
+                        <h3 class="text-danger-custom mb-4 d-flex align-items-center">
+                            <img src="{% static 'img/excelsinfondo.png' %}" alt="Excel Logo" class="me-3" style="height: 60px; width: auto;">
+                            Realidad Actual (Excel)
+                        </h3>
+                        
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-times-circle text-danger-custom"></i> Gestión manual propensa a errores humanos.</li>
+                            <li><i class="fas fa-times-circle text-danger-custom"></i> Datos descentralizados en múltiples archivos.</li>
+                            <li><i class="fas fa-times-circle text-danger-custom"></i> Información desfasada, no hay tiempo real.</li>
+                            <li><i class="fas fa-times-circle text-danger-custom"></i> Pérdidas por quiebres de stock no detectados.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="comparison-card pro">
+                        
+                        <h3 style="color:var(--logo-orange);" class="mb-4 d-flex align-items-center">
+                            <img src="{% static 'img/virtual.png' %}" alt="Robot Clickbot" class="me-3" style="height: 60px; width: auto;"> 
+                            Futuro con Clickbot
+                        </h3>
+                        
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check-circle text-success-custom"></i> Plataforma Web con validación automática (CRUD).</li>
+                            <li><i class="fas fa-check-circle text-success-custom"></i> Datos centralizados y seguros en la nube.</li>
+                            <li><i class="fas fa-check-circle text-success-custom"></i> Dashboard interactivo actualizado al instante.</li>
+                            <li><i class="fas fa-check-circle text-success-custom"></i> Predicciones inteligentes para compras eficientes.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-gradient-purple" id="equipo">
+        <div class="container">
+            <div class="section-title">
+                <h2>Quiénes Somos</h2>
+            </div>
+            <div class="row justify-content-center">
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="team-card">
+                        <div class="team-img-wrapper">
+                            <img src="https://ui-avatars.com/api/?name=Constanza+Lizama&background=6f42c1&color=fff&size=200" alt="Constanza" class="team-img">
+                        </div>
+                        <h4 class="team-name">Constanza Lizama</h4>
+                        <p class="team-role">Frontend & UX</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="team-card">
+                        <div class="team-img-wrapper">
+                            <img src="https://ui-avatars.com/api/?name=Noel+Sanabria&background=e89505&color=fff&size=200" alt="Noel" class="team-img">
+                        </div>
+                        <h4 class="team-name">Noel Sanabria</h4>
+                        <p class="team-role">Arquitectura & Backend</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="team-card">
+                        <div class="team-img-wrapper">
+                            <img src="https://ui-avatars.com/api/?name=Elvis+Velasquez&background=198754&color=fff&size=200" alt="Elvis" class="team-img">
+                        </div>
+                        <h4 class="team-name">Elvis Velasquez</h4>
+                        <p class="team-role">Desarrollo & Análisis</p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="row mt-5 text-center">
+                <div class="col-12">
+                    <h5 class="text-muted mb-4 text-uppercase fw-bold" style="font-size: 0.9rem; letter-spacing: 1px;">Arquitectura Tecnológica</h5>
+                    <span class="tech-badge"><i class="fab fa-python"></i> Django</span>
+                    <span class="tech-badge"><i class="fas fa-database"></i> PostgreSQL (Supabase)</span>
+                    <span class="tech-badge"><i class="fas fa-chart-bar"></i> Metabase</span>
+                    <span class="tech-badge"><i class="fas fa-brain"></i> Gemini AI</span>
+                    <span class="tech-badge"><i class="fas fa-server"></i> Railway</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="footer-logo">
+                        <img src="{% static 'img/logo2.png' %}" alt="Logo Clickbot" class="nav-logo">
+                    </div>
+                    <p class="small">Sistema de gestión inteligente. Automatiza, predice y crece.</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0 text-center">
+                    <h5 class="text-white mb-3">Conecta</h5>
+                    <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-github"></i></a>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="small mb-1">© 2025 Clickbot Inc.</p>
+                    <a href="#" class="text-white-50 small me-2 text-decoration-none">Privacidad</a>
+                    <a href="#" class="text-white-50 small text-decoration-none">Términos</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+   <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="color: rgb(255, 255, 255);"  id="contactLabel">¿ En que podemos ayudarte hoy?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="contactForm">
+                    <div class="mb-3">
+                        <label for="contactName" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="contactName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="contactEmail" class="form-label">Correo</label>
+                        <input type="email" class="form-control" id="contactEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="contactMessage" class="form-label">Mensaje</label>
+                        <textarea class="form-control" id="contactMessage" rows="4" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="sendContactBtn">Enviar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/casa.js' %}"></script>
+</body>
+</html>
+
+

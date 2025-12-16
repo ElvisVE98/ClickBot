@@ -1,0 +1,259 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+
+<head>
+    <link rel="stylesheet" href="{% static 'styles/inicio.css' %}">
+    {% block styles %}{% endblock %}
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Clickbot{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'styles/base.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/chatbot.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/ventas.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/inicio.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/boleta.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/productos.css'%}">
+    <link rel="stylesheet" href="{% static 'styles/Proveedores.css'%}">
+    <link rel="stylesheet" href="{% static 'styles/Productos.css'%}">
+    <link rel="stylesheet" href="{% static 'styles/contacto.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/historial_ventas.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="icon" type="image/png" href="{% static 'img/logopestaña.png' %}">
+    <link rel="stylesheet" href="{% static 'styles/alertas.css'%}">
+
+
+
+    {% block extra_head %}{% endblock %}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+{% if hay_stock_bajo_global %}
+<div id="lowStockModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Productos con stock bajo</h3>
+    </div>
+    <div class="modal-body">
+      <p>Estos productos necesitan reposición:</p>
+
+      <ul class="low-stock-list">
+        {% for item in low_stock_items_global %}
+          <li>
+            <span class="prod-name">{{ item.producto.nombreproducto }}</span>
+            <span class="prod-sku">({{ item.producto.sku }})</span>
+            <span class="prod-stock">
+              · Stock: {{ item.stockactual }}
+              · Punto reposición: {{ item.producto.puntoreposicion }}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <p class="low-stock-note">
+        Revisa el módulo de inventario para ajustar el stock o generar pedido de compra.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button id="btnCloseLowStock" class="btn-modal-primary">
+        Entendido
+      </button>
+    </div>
+  </div>
+</div>
+{% endif %}
+    <form style="display:none">{% csrf_token %}</form>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="{% static 'img/LogoClickbot.png' %}" alt="Logo">
+            <span class="title">Clickbot</span>
+        </div>
+        
+        <nav class="menu">
+            
+            <a class="item {% if request.resolver_match.url_name == 'inicio' %}active{% endif %}" href="{% url 'inicio' %}">
+                Resumen
+            </a>
+
+            <a class="item {% if request.resolver_match.url_name == 'venta' %}active{% endif %}" href="{% url 'venta' %}">
+                Ventas
+            </a>
+            
+            <a class="item {% if request.resolver_match.url_name == 'inventario' %}active{% endif %}" href="{% url 'inventario' %}">
+                Inventario
+            </a>
+            
+            <a class="item {% if request.resolver_match.url_name == 'precioproductos' %}active{% endif %}" href="{% url 'precioproductos' %}">
+                Precios
+            </a>
+            
+            {% if request.user.is_superuser %}
+                <a class="item {% if request.resolver_match.url_name == 'clientes' %}active{% endif %}" href="{% url 'clientes' %}">
+                    Proveedores
+                </a>
+                <a class="item {% if request.resolver_match.url_name == 'productos' %}active{% endif %}" href="{% url 'productos' %}">
+                    Productos
+                </a>
+                <a class="item {% if request.resolver_match.url_name == 'reportes' %}active{% endif %}" href="{% url 'reportes' %}">
+                    Reportes
+                </a>
+            {% endif %}
+            
+        </nav>
+    </aside>
+
+    <div class="main">
+        <div class="resp-backdrop"></div>
+
+        <header class="topbar">
+            <button class="hamburger" aria-label="Abrir menú">☰</button>
+            <div class="actions">
+                
+                <div class="theme-dropdown me-3">
+                    <button id="theme-toggle-btn" class="btn btn-outline-secondary" title="Cambiar tema">
+                        <i id="theme-icon" class="fas fa-circle-half-stroke"></i>
+                    </button>
+                    <div id="theme-dropdown-menu" class="dropdown-menu-custom">
+                        <button class="dropdown-item-custom" data-theme-value="light">
+                            <i class="fas fa-sun me-2"></i> Claro
+                        </button>
+                        <button class="dropdown-item-custom" data-theme-value="dark">
+                            <i class="fas fa-moon me-2"></i> Oscuro
+                        </button>
+                        <button class="dropdown-item-custom" data-theme-value="auto">
+                            <i class="fas fa-circle-half-stroke me-2"></i> Automático
+                        </button>
+                    </div>
+                </div>  
+                <button class="btn primary" data-bs-toggle="modal" data-bs-target="#contactModal">Contactar</button>
+                <div class="user-menu">
+                    <button class="avatar" id="avatar-button" aria-label="Cuenta">
+                        {{ request.user.username.0|upper }}
+                    </button>
+                    <div class="dropdown-menu" id="dropdown-menu">
+                        <div class="dropdown-header">
+                            <div class="avatar small">
+                                {{ request.user.username.0|upper }}
+                            </div>
+                            <div class="user-info">
+                                <span class="username">{{ request.user.username }}</span>
+                                <span class="email">{{ user.email }}</span>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>
+                                <a href="{% url 'configuracion' %}" class="dropdown-item">
+                                    <i class="fa-solid fa-cog"></i> Configuración
+                                </a>
+                            </li>
+                            <li class="dropdown-divider"></li>
+                            <li>
+                                <form action="{% url 'salir' %}" method="post" style="display: contents;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item logout">
+                                        <i class="fa-solid fa-sign-out-alt"></i> Cerrar Sesión
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        {% block content %}
+            {% if request.resolver_match.url_name == 'inicio' %}
+                <div class="content">
+                    <div class="card-content" style="flex-grow: 1;">
+
+                    </div>
+                </div>
+            {% endif %}
+        {% endblock %}
+    </div>
+
+    {% if request.user.is_superuser %}
+    <div id="chatbot-container">
+        <button id="chatbot-toggle-btn" class="chatbot-fab" title="Abrir Chatbot">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14.5-3-3a1 1 0 0 1 1-1.41h4a1 1 0 0 1 1 1.41l-3 3z"/><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+        </button>
+
+        <div id="chatbot-window" class="chatbot-window hidden">
+            <div class="chatbot-header">
+                <h3 class="modal-titulo" style="color: aliceblue;">Asistente Clickbot</h3>
+                <button id="chatbot-close-btn" title="Cerrar">&times;</button>
+            </div>
+            <div id="chatbot-messages" class="chatbot-messages">
+                <div class="message bot-message">
+                    <p>¡Hola! Soy tu asistente de datos. ¿En qué puedo ayudarte hoy?</p>
+                </div>
+            </div>
+            <div class="chatbot-input-area">
+                <form id="chatbot-form">
+                    <textarea id="chatbot-input" placeholder="Escribe tu pregunta..." required rows="1"></textarea>
+
+                    <button type="submit" id="chatbot-send-btn" title="Enviar">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    <!-- Modal de Contacto -->
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="color: rgb(255, 255, 255);"  id="contactLabel">¿ En que podemos ayudarte hoy?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="contactForm">
+                    <div class="mb-3">
+                        <label for="contactName" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="contactName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="contactEmail" class="form-label">Correo</label>
+                        <input type="email" class="form-control" id="contactEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="contactMessage" class="form-label">Mensaje</label>
+                        <textarea class="form-control" id="contactMessage" rows="4" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="sendContactBtn">Enviar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    
+    <script src="{% static 'js/ventas.js' %}"></script>
+ 
+    <script src="{% static 'js/inicio_usuario.js' %}"></script>
+    <script src="{% static 'js/productos.js' %}"></script>
+    {% if request.user.is_superuser %}
+    <script src="{% static 'js/chatbot.js' %}" ></script>
+    {% endif %}
+    <script src="{% static 'js/inventario.js' %}" ></script>
+    <script src="{% static 'js/historial_ventas.js' %}" ></script>
+    <script src="{% static 'js/clientes.js' %}" ></script>
+    <script src="{% static 'js/configuracion.js' %}"></script>
+    <script src="{% static 'js/theme.js' %}"></script>
+    <script src="{% static 'js/base.js' %}"></script>
+    <script src="{% static 'js/alerts.js' %}" defer></script>
+    <script src="{% static 'js/contacto.js' %}"></script>
+
+</body>
+</html>

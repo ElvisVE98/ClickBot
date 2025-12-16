@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% block title %}Inicio de Usuario{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'styles/inicio_usuario.css' %}">
+  <link rel="stylesheet" href="{% static 'styles/ventas.css' %}">
+  <link rel="stylesheet" href="{% static 'styles/boleta.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content dashboard-usuario">
+
+  <header class="page-header">
+    <h1>Rendimiento de Ventas de {{ user.get_full_name|default:user.username }}</h1>
+
+   <div class="dashboard-toolbar">
+      
+      <div class="toggle-switch">
+        <input type="radio" id="verDia" name="vista-tipo" value="dia" checked>
+        <label for="verDia">Día</label>
+        
+        <input type="radio" id="verMes" name="vista-tipo" value="mes">
+        <label for="verMes">Mes</label>
+      </div>
+
+      <div id="dia-picker-container">
+        <label for="dia-usuario-selector" class="sr-only">Día</label>
+        <input type="date" id="dia-usuario-selector" class="date-selector" style="max-width: 200px;">
+      </div>
+
+      <div id="mes-picker-container">
+        <label for="mes-usuario-selector" class="sr-only">Mes</label>
+        <input type="month" id="mes-usuario-selector" class="date-selector" style="max-width: 200px;">
+      </div>
+
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-title">Ventas del Día</span>
+        <span class="kpi-icon sales"><i class="fa-solid fa-hashtag"></i></span>
+      </div>
+      <div class="kpi-body">
+        <span class="kpi-value" id="kpi-usuario-ventas-dia-count">0</span>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-title">Monto Vendido del Día</span>
+        <span class="kpi-icon providers"><i class="fa-solid fa-dollar-sign"></i></span>
+      </div>
+      <div class="kpi-body">
+        <span class="kpi-value" id="kpi-usuario-ventas-dia-total">$0</span>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-title">Ventas Totales (Histórico)</span>
+        <span class="kpi-icon products"><i class="fa-solid fa-chart-line"></i></span>
+      </div>
+      <div class="kpi-body">
+        <span class="kpi-value" id="kpi-usuario-ventas-total-historico">0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>Ventas del Día Seleccionado</h3>
+    </div>
+    <div class="card-body">
+      <div class="tabla-wrapper">
+        <table class="tabla-ventas-recientes">
+          <thead>
+            <tr>
+              <th>ID Venta</th>
+              <th>Fecha</th>
+              <th>N° Productos</th>
+              <th>Total Vendido</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-usuario-ventas-dia-body">
+            <tr>
+              <td colspan="4" class="empty-table-cell">
+                Cargando...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-detalle" id="modal-detalle" style="display: none;">
+  <div class="modal-detalle-contenido">
+    <div class="modal-detalle-header">
+      <h3 class="modal-detalle-titulo" id="modal-titulo">Detalle de Venta</h3>
+      <button class="modal-close" id="modal-close" aria-label="Cerrar modal">✕</button>
+    </div>
+    <div class="modal-detalle-info" id="modal-info">
+      <div class="info-linea">
+        <span class="info-label">Fecha:</span>
+        <span class="info-valor" id="detalle-fecha">--</span>
+      </div>
+      <div class="info-linea">
+        <span class="info-label">Método:</span>
+        <span class="info-valor" id="detalle-metodo">--</span>
+      </div>
+      <hr class="info-divider">
+      <div class="info-linea">
+        <span class="info-label">Subtotal (Neto):</span>
+        <span class="info-valor" id="detalle-subtotal">--</span>
+      </div>
+      <div class="info-linea">
+        <span class="info-label">IVA (19%):</span>
+        <span class="info-valor" id="detalle-iva">--</span>
+      </div>
+      <div class="info-linea total">
+        <span class="info-label">Total:</span>
+        <span class="info-valor" id="detalle-total">--</span>
+      </div>
+    </div>
+    <div class="modal-detalle-productos">
+      <h4>Productos:</h4>
+      <div class="tabla-wrapper">
+        <table class="tabla-detalle-productos">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>SKU</th>
+              <th>Cantidad</th>
+              <th>Precio</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-detalle-productos"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="{% static 'js/inicio_usuario.js' %}" defer></script>
+{% endblock %}

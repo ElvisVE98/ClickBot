@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Ventas{% endblock %}
+{% block content %}
+<div class="content">
+  <div class="venta-card">
+    <div class="venta-header">
+      <h2 class="venta-titulo">Registrar Venta</h2>
+      <button class="btn-guardar-ventas" id="guardar-ventas">
+        <span class="btn-icono">🔒</span>
+        <span class="btn-texto">Guardar Venta</span>
+      </button>
+    </div>
+
+    <div class="tabla-wrapper">
+      <table class="tabla-venta">
+        <thead>
+          <tr>
+            <th class="col-fecha">FECHA</th>
+            <th class="col-producto">PRODUCTO</th>
+            <th class="col-sku">SKU</th>
+            <th class="col-precio">PRECIO DE VENTA</th>
+            <th class="col-metodo">MÉTODO DE PAGO</th>
+            <th class="col-total">TOTAL VENTA</th>
+            <th class="col-cantidad">CANTIDAD</th>
+            <th class="col-accion"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody-ventas"></tbody>
+        <tfoot>
+          <tr class="fila-nueva-venta">
+            <td>
+              <input type="date" class="input-fecha" id="nueva-fecha" value="{{ today|date:'Y-m-d' }}">
+            </td>
+            <td>
+              <select class="input-producto" id="nuevo-producto">
+                <option value="">Buscar producto...</option>
+                {% for producto in productos %}
+                  <option value="{{ producto.idproducto }}"
+                          data-sku="{{ producto.sku }}"
+                          data-precio="{{ producto.preciounitario }}">
+                    {{ producto.nombreproducto }}
+                  </option>
+                {% endfor %}
+              </select>
+            </td>
+            <td>
+              <span class="display-sku" id="nuevo-sku">--</span>
+            </td>
+            <td>
+              <input type="number" class="input-precio" id="nuevo-precio" min="0" step="0.01" placeholder="0.00" readonly tabindex="-1">
+            </td>
+            <td>
+              <select class="input-metodo" id="nuevo-metodo">
+                <option value="">Método</option>
+                <option value="debito">Débito</option>
+                <option value="credito">Crédito</option>
+                <option value="efectivo">Efectivo</option>
+                <option value="transferencia">Transferencia</option>
+              </select>
+            </td>
+            <td>
+              <span class="display-total" id="nuevo-total">$0</span>
+            </td>
+            <td>
+              <input type="number" class="input-cantidad" id="nueva-cantidad" min="1" value="1">
+            </td>
+            <td>
+              <button class="btn-agregar" id="agregar-venta" title="Complete los campos requeridos" aria-label="Agregar producto a la venta">
+                <span class="btn-plus">+</span>
+              </button>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="resumen-venta">
+      <div class="resumen-linea">
+        <span class="resumen-label">Subtotal (Neto):</span>
+        <span class="resumen-valor" id="subtotal-display">$0</span>
+      </div>
+      <div class="resumen-linea">
+        <span class="resumen-label">IVA (19%):</span>
+        <span class="resumen-valor" id="iva-display">$0</span>
+      </div>
+      <div class="resumen-linea total-final">
+        <span class="resumen-label">Total a Pagar:</span>
+        <span class="resumen-valor total-highlight" id="total-display">$0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ventas-recientes-card">
+    <div class="ventas-recientes-header">
+      <h2 class="ventas-recientes-titulo">Ventas Recientes</h2>
+      <div class="header-actions">
+        <a href="{% url 'historial_ventas' %}" class="btn btn-secundario">Ver más</a>
+        <button class="btn-refresh" id="refresh-ventas" title="Actualizar ventas" aria-label="Actualizar ventas recientes">🔄</button>
+      </div>
+    </div>
+    <div class="ventas-tabla-wrapper">
+      <table class="tabla-ventas-recientes">
+        <thead>
+          <tr>
+            <th>ID Venta</th>
+            <th>Fecha</th>
+            <th>Método</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-ventas-recientes"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal-detalle" id="modal-detalle">
+  <div class="modal-detalle-contenido">
+    <div class="modal-detalle-header">
+      <h3 class="modal-detalle-titulo" id="modal-titulo">Detalle de Venta</h3>
+      <button class="modal-close" id="modal-close" aria-label="Cerrar modal">✕</button>
+    </div>
+    <div class="modal-detalle-info" id="modal-info">
+    <div class="info-linea">
+        <span class="info-label">Fecha:</span>
+        <span class="info-valor" id="detalle-fecha">--</span>
+    </div>
+    <div class="info-linea">
+        <span class="info-label">Método:</span>
+        <span class="info-valor" id="detalle-metodo">--</span>
+    </div>
+    <hr class="info-divider">
+    <div class="info-linea">
+        <span class="info-label">Subtotal (Neto):</span>
+        <span class="info-valor" id="detalle-subtotal">--</span>
+    </div>
+    <div class="info-linea">
+        <span class="info-label">IVA (19%):</span>
+        <span class="info-valor" id="detalle-iva">--</span>
+    </div>
+    <div class="info-linea total">
+        <span class="info-label">Total:</span>
+        <span class="info-valor" id="detalle-total">--</span>
+    </div>
+</div>
+    <div class="modal-detalle-productos">
+      <h4>Productos:</h4>
+      <table class="tabla-detalle-productos">
+        <thead>
+          <tr><th>Producto</th><th>SKU</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr>
+        </thead>
+        <tbody id="tbody-detalle-productos"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-confirm">
+  <div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-header">
+      <h3 class="modal-titulo" id="confirm-title">Confirmar</h3>
+      <button class="modal-close" data-close="confirm" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-message">¿Seguro?</p>
+      <pre id="confirm-detail"></pre>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secundario" id="confirm-cancel">Cancelar</button>
+      <button class="btn btn-primario" id="confirm-accept">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-boleta-confirm">
+  <div class="modal-contenido">
+    <div class="modal-header">
+      <h3 class="modal-titulo">¿Emitir boleta?</h3>
+      <button class="modal-close" data-close="boleta-confirm">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>La venta se guardó correctamente. ¿Deseas emitir boleta ahora?</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secundario" id="btn-no-boleta">No</button>
+      <button class="btn btn-primario" id="btn-si-boleta">Sí, emitir</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-boleta">
+  <div class="modal-contenido modal-boleta-width">
+    <div class="modal-header">
+      <h3 class="modal-titulo">Boleta</h3>
+      <button class="modal-close" data-close="boleta">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="boleta-print-area"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secundario modal-close" data-close="boleta">Cerrar</button>
+      <button class="btn btn-primario" id="btn-imprimir-boleta">Imprimir</button>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/ventas.js' %}" defer></script>
+{% endblock %}

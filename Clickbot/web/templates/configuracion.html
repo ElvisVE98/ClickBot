@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+{% block title %}Configuración{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'styles/configuracion.css' %}">
+  
+{% endblock %}
+
+{% block content %}
+<div class="page-container settings-page">
+
+  <div class="settings-layout">
+    
+    <aside class="settings-sidebar">
+      <h2 class="settings-title">{% trans "Configuración" %}</h2>
+      <nav class="settings-nav" aria-label="{% trans 'Navegación de configuración' %}">
+        <ul>
+          <li>
+            <a href="#" class="nav-item active" data-target="perfil-section">
+              <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+              <span>{% trans "Mi Perfil" %}</span>
+            </a>
+          </li>
+          
+          {% if is_admin %}
+          <li>
+            <a href="#" class="nav-item" data-target="usuarios-section">
+              <i class="fa-solid fa-users" aria-hidden="true"></i>
+              <span>{% trans "Usuarios" %}</span>
+            </a>
+          </li>
+          {% endif %}
+
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="settings-content-wrapper">
+
+      <h1 id="page-title-placeholder" class="page-title">{% trans "Mi Perfil" %}</h1>
+
+      <div id="perfil-section" class="settings-content is-active">
+        <form id="profile-form" method="post">
+          {% csrf_token %}
+          <div class="card animated-card">
+            <div class="card-header"><h3>{% trans "Información de la Cuenta" %}</h3></div>
+            <div class="card-body">
+              <div class="form-group-row editable-field" data-field="username">
+                <label for="username">{% trans "Nombre de usuario" %}</label>
+                <div class="input-with-icon">
+                  <input type="text" id="username" name="username" value="{{ user.username }}" readonly autocomplete="username">
+                  <i class="fa-solid fa-pencil icon-edit" role="button" tabindex="0" aria-label="{% trans 'Editar nombre de usuario' %}"></i>
+                </div>
+              </div>
+              <div class="form-group-row editable-field" data-field="email">
+                <label for="email">{% trans "Correo electrónico" %}</label>
+                <div class="input-with-icon">
+                  <input type="email" id="email" name="email" value="{{ user.email }}" readonly autocomplete="email">
+                  <i class="fa-solid fa-pencil icon-edit" role="button" tabindex="0" aria-label="{% trans 'Editar correo electrónico' %}"></i>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button type="submit" class="btn primary">{% trans "Guardar Cambios" %}</button>
+            </div>
+          </div>
+        </form>
+        
+        <form id="password-form" method="post">
+          {% csrf_token %}
+          <div class="card animated-card">
+            <div class="card-header"><h3>{% trans "Cambiar Contraseña" %}</h3></div>
+            <div class="card-body">
+              <div class="form-group"><label for="current-password">{% trans "Contraseña actual" %}</label><div class="input-with-icon password-field"><input type="password" id="current-password" name="current_password" placeholder="••••••••••" autocomplete="current-password"><i class="fa-solid fa-eye icon-toggle-password" role="button" tabindex="0" aria-label="{% trans 'Mostrar u ocultar contraseña actual' %}"></i></div></div>
+              <div class="form-group"><label for="new-password">{% trans "Nueva contraseña" %}</label><div class="input-with-icon password-field"><input type="password" id="new-password" name="new_password1" placeholder="••••••••••" autocomplete="new-password"><i class="fa-solid fa-eye icon-toggle-password" role="button" tabindex="0" aria-label="{% trans 'Mostrar u ocultar nueva contraseña' %}"></i></div></div>
+              <div class="form-group"><label for="confirm-password">{% trans "Confirmar nueva contraseña" %}</label><div class="input-with-icon password-field"><input type="password" id="confirm-password" name="new_password2" placeholder="••••••••••" autocomplete="new-password"><i class="fa-solid fa-eye icon-toggle-password" role="button" tabindex="0" aria-label="{% trans 'Mostrar u ocultar confirmación de contraseña' %}"></i></div></div>
+            </div>
+            <div class="card-footer">
+              <button type="submit" class="btn primary">{% trans "Actualizar Contraseña" %}</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      {% if is_admin %}
+      <div id="usuarios-section" class="settings-content">
+        <div class="card animated-card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+              <h2>{% trans "Gestionar Usuarios" %}</h2>
+              <p>{% trans "Añade, edita o elimina usuarios de tu plataforma." %}</p>
+            </div>
+            {% if perms.auth.add_user %}
+            <button id="btn-add-user" class="btn primary" type="button">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> {% trans "Añadir Usuario" %}
+            </button>
+            {% endif %}
+          </div>
+
+          <div class="card-body">
+            <table class="user-table" aria-label="{% trans 'Tabla de usuarios del sistema' %}">
+              <thead>
+                <tr>
+                  <th scope="col">{% trans "Usuario" %}</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">{% trans "Rol" %}</th>
+                  <th scope="col">{% trans "Acciones" %}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for u in users %}
+                <tr data-user-row-id="{{ u.pk }}">
+                  <td data-label="Usuario"><strong>{{ u.username }}</strong></td>
+                  <td data-label="Email">{{ u.email }}</td>
+                  <td data-label="Rol">{% for group in u.groups.all %}<span class="role-badge">{{ group.name }}</span>{% empty %}<span class="role-badge secondary">{% trans "Sin rol" %}</span>{% endfor %}</td>
+                  <td>
+                    <div class="action-buttons">
+                      {% if perms.auth.change_user %}<button class="btn-action edit btn-edit-user" type="button" data-user-id="{{ u.pk }}" aria-label="{% blocktrans %}Editar usuario {{ u.username }}{% endblocktrans %}"><i class="fa-solid fa-pencil" aria-hidden="true"></i></button>{% endif %}
+                      {% if perms.auth.delete_user %}<button class="btn-action delete btn-delete-user" type="button" data-user-id="{{ u.pk }}" aria-label="{% blocktrans %}Eliminar usuario {{ u.username }}{% endblocktrans %}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>{% endif %}
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      
+    </main>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="user-modal-overlay">
+  <div class="modal-container" id="user-modal-container" role="dialog" aria-modal="true" aria-labelledby="user-modal-title">
+    <div class="modal-header">
+      <h3 id="user-modal-title">{% trans "Añadir Nuevo Usuario" %}</h3>
+      <button class="close-btn" id="user-modal-close" type="button" aria-label="{% trans 'Cerrar' %}">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="user-form" method="post">
+        {% csrf_token %}
+        <input type="hidden" id="user-id" name="user_id">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first_name-modal">{% trans "Nombre" %}</label>
+            <input type="text" id="first_name-modal" name="first_name" autocomplete="given-name">
+          </div>
+          <div class="form-group">
+            <label for="last_name-modal">{% trans "Apellido" %}</label>
+            <input type="text" id="last_name-modal" name="last_name" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="username-modal">{% trans "Nombre de usuario" %}</label>
+          <input type="text" id="username-modal" name="username" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="email-modal">Email</label>
+          <input type="email" id="email-modal" name="email" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="password-modal">{% trans "Contraseña" %}</label>
+          <div class="input-with-icon password-field">
+            <input type="password" id="password-modal" name="password" autocomplete="new-password">
+            <i class="fa-solid fa-eye icon-toggle-password" role="button" tabindex="0" aria-label="{% trans 'Mostrar u ocultar contraseña' %}"></i>
+          </div>
+          <small>{% trans "Dejar en blanco para no cambiar la contraseña al editar." %}</small>
+        </div>
+        <div class="form-group">
+          <label for="rol-modal">{% trans "Rol" %}</label>
+          <select id="rol-modal" name="rol" required>
+            <option value="">{% trans "Seleccione un rol..." %}</option>
+            {% for rol in roles %}
+            <option value="{{ rol.pk }}">{{ rol.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn" id="user-modal-cancel">{% trans "Cancelar" %}</button>
+          <button type="submit" class="btn primary">{% trans "Guardar" %}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/configuracion.js' %}?v=2"></script>
+{% endblock %}

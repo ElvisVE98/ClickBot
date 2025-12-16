@@ -1,0 +1,158 @@
+/* anchos para cada columna */
+.data-table th[class_ANCHO="producto-nombre"] { width: 30%; }
+.data-table th[class_ANCHO="producto-sku"] { width: 15%; }
+.data-table th[class_ANCHO="producto-categoria"] { width: 15%; }
+.data-table th[class_ANCHO="producto-stock"] { width: 10%; }
+.data-table th[class_ANCHO="producto-reposicion"] { width: 12%; }
+.data-table th[class_ANCHO="producto-actualizacion"] { width: 18%; }
+
+/* Estilos para el estado del stock */
+.stock-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+.stock-low {
+    background-color: #fff7ed;
+    color: #f97316;
+}
+.stock-empty {
+    background-color: #fee2e2;
+    color: #ef4444;
+}
+
+/* Estilos para el input en modo de edición */
+.data-table td input[type="number"] {
+    width: 80px;
+    padding: 6px;
+    text-align: center;
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+.data-table td input[type="number"]:focus {
+    outline: none;
+    box-shadow: var(--shadow);
+    background:var(--color-surface);
+}
+
+.toast {
+    position: fixed !important;  
+    top: 20px !important;       
+    right: 20px !important;      
+    z-index: 9999 !important;   
+    
+    min-width: 300px;
+    padding: 15px;    
+    color: black;     
+    background-color: green;
+    border-radius: 8px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+
+    /* Animación (inicio) */
+    opacity: 0;
+    transform: translateX(100px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.info{
+    background-color: var(--primary);
+    color: black;
+}
+
+@media (max-width: 991px) {
+  /* --- Arreglo del Layout Principal (Sidebar) --- */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    position: fixed;
+    z-index: 1000;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    width: 250px;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .resp-backdrop {
+    display: none;
+  }
+
+  /* --- Arreglo de Títulos Montados (Global) --- */
+  .content {
+    padding-top: 60px; /* <-- ESTA ES LA REGLA CLAVE */
+  }
+
+  /* --- Arreglo de Tablas y Toolbars (Global) --- */
+  .modulo-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .toolbar-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .search-wrapper {
+    flex-grow: 1;
+    min-width: 250px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 4px;
+  }
+
+  .data-table {
+    min-width: 800px;
+    white-space: nowrap;
+  }
+  
+  .data-table th,
+  .data-table td {
+    white-space: normal;
+  }
+}
+
+/* --- Reglas para pantallas muy pequeñas (Global) --- */
+@media (max-width: 480px) {
+  .search-wrapper {
+    width: 100%;
+  }
+  
+  .toolbar-actions .btn-accion-proveedor {
+    flex-basis: 60px;
+    flex-grow: 1;
+  }
+}
+
+/* --- Reglas del Sidebar Abierto (Global) --- */
+body.sidebar-open .sidebar {
+  transform: translateX(0);
+}
+
+body.sidebar-open .resp-backdrop {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+

@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clickbot | Sistema de Gestión de Inventario</title>
+
+    <meta name="description" content="Clickbot es la solución inteligente para gestionar ventas, inventario y proveedores. Optimiza tu negocio con IA y análisis de datos en tiempo real.">
+    <meta property="og:title" content="Clickbot - Tu Negocio Inteligente">
+    <meta property="og:description" content="Gestiona tu stock y ventas fácilmente. Entra a Clickbot ahora.">
+    {% load static %}
+    <meta property="og:image" content="https://clickbot.store{% static 'img/LogoClickbot.png' %}">  
+  <link rel="icon" type="image/png" href="{% static 'img/logopestaña.png' %}">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'styles/home.css' %}">
+</head>
+<body>
+
+  <<div class="card card-custom">
+    
+  <img src="{% static 'img/logo1.png' %}" alt="Logo" class="logo-esquina">
+
+  <div class="card-body" id="contenido-inicial">
+      ...
+  </div>
+</div>
+        <h1>Del caos de números al control total</h1>
+        
+        <p class="card-text">
+          <span class="checkmark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#ffaa0d" viewBox="0 0 16 16">
+              <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM6.97 11.03a.75.75 0 0 0 1.08 0l3.992-3.992a.75.75 0 0 0-1.08-1.08L7.5 9.44 5.525 7.465a.75.75 0 0 0-1.05 1.05l2.495 2.515z"/>
+            </svg>
+          </span>
+          Automatizar el seguimiento de ventas e inventario
+        </p>
+
+        <p class="card-text">
+          <span class="checkmark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#ffaa0d" viewBox="0 0 16 16">
+              <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM6.97 11.03a.75.75 0 0 0 1.08 0l3.992-3.992a.75.75 0 0 0-1.08-1.08L7.5 9.44 5.525 7.465a.75.75 0 0 0-1.05 1.05l2.495 2.515z"/>
+            </svg>
+          </span>
+          Genera reportes y pronósticos útiles para tu negocio
+        </p>
+
+        <p class="card-text">
+          <span class="checkmark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#ffaa0d" viewBox="0 0 16 16">
+              <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM6.97 11.03a.75.75 0 0 0 1.08 0l3.992-3.992a.75.75 0 0 0-1.08-1.08L7.5 9.44 5.525 7.465a.75.75 0 0 0-1.05 1.05l2.495 2.515z"/>
+            </svg>
+          </span>
+          Predicciones totalmente personalizadas para mejorar tu negocio
+        </p>
+
+        <a href="{% url 'login'%}" id="btn-empezar" class="btn btn-custom">Empezar</a>
+    </div>
+  </div>
+    
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.9.3/tsparticles.bundle.min.js"></script>
+
+<script src="{% static 'js/home.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+/* Anchos de columna */
+.data-table .col-check { width: 40px; min-width: 40px; text-align: center; }
+.data-table .col-nombre { width: 25%; }
+.data-table .col-contacto { width: 20%; }
+.data-table .col-telefono { width: 15%; }
+.data-table .col-email { width: 20%; }
+.data-table .col-condiciones { width: 20%; }
+
+
+/* Estilo de botones de acción */
+.btn-accion-proveedor{
+  background:var(--color-surface); 
+  border: 1.5px solid var(--muted); 
+  color: var(--color-text); 
+  border-radius: 7px;
+  font-size: 1.05em; 
+  padding: 6px 10px; 
+  cursor:pointer;
+  transition: all .2s;
+}
+.btn-accion-proveedor:hover{ 
+  background: var(--color-background); 
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* === INICIO BLOQUE NOTIFICACIONES (TOAST) === */
+
+/* 1. Estilo base para CUALQUIER toast */
+.toast {
+    position: fixed !important;  
+    top: 20px !important;       
+    right: 20px !important;      
+    z-index: 9999 !important;   
+    
+    min-width: 300px;
+    padding: 15px;    
+    color: black;    
+    background-color: green; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+
+    /* Animación (inicio) */
+    opacity: 0;
+    transform: translateX(100px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* 2. Clase 'show' que añade el JS para animar la entrada */
+.toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* 3. Estilo para Éxito */
+.toast.success {
+    background-color: green; /* O tu color de éxito */
+}
+
+/* 4. Estilo para Error */
+.toast.error {
+    background-color: red; /* O tu color de error */
+}
+
+/* === FIN BLOQUE NOTIFICACIONES === */
+
+.input-email{
+background-color: var(--color-surface);
+color: var(--color-text);
+border: 2px;
+
+}
+.input-telefono{
+background-color: var(--color-surface);
+color: var(--color-text);
+border: 2px ;
+
+}
+
+@media (max-width: 991px) {
+  
+  /* 1. Arregla el título montado */
+  .content {
+    padding-top: 60px;
+  }
+
+  /* 2. Arregla la barra de botones */
+  .modulo-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .toolbar-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .search-wrapper {
+    flex-grow: 1;
+    min-width: 250px;
+  }
+
+  /* 3. Arregla la tabla (con scroll) */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 4px;
+  }
+
+  .data-table {
+    min-width: 800px;
+    white-space: nowrap;
+  }
+  
+  .data-table th,
+  .data-table td {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-wrapper {
+    width: 100%;
+  }
+  
+  /* Si usas esta clase en productos, también se arregla */
+  .toolbar-actions .btn-accion-proveedor {
+    flex-basis: 60px;
+    flex-grow: 1;
+  }
+}

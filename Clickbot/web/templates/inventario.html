@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+{% block title %}Inventario{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'styles/modulo_datatable.css' %}">
+  <link rel="stylesheet" href="{% static 'styles/inventario.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="card card-modulo" id="card-inventario">
+      <div class="modulo-toolbar">
+        <h2 class="page-title">Inventario</h2>
+
+
+        <div class="toolbar-actions">
+          <div class="search-wrapper">
+            <i class="fa-solid fa-search search-icon"></i>
+            <input id="busqueda-inventario" type="text" placeholder="Buscar producto...">
+          </div>
+
+
+          <button id="btn-editar-stock" class="btn primary" type="button" title="Ajustar Stock">
+              <i class="fa-solid fa-pencil"></i>
+              <span>Editar Stock</span>
+          </button>
+
+
+          <button id="btn-guardar-stock" class="btn accent" type="button" title="Guardar Cambios" style="display:none;">
+              <i class="fa-solid fa-save"></i>
+              <span>Guardar</span>
+          </button>
+
+
+
+          <button id="btn-cancelar-stock" class="btn" type="button" title="Cancelar" style="display:none;">
+              <i class="fa-solid fa-times"></i>
+              <span>Cancelar</span>
+          </button>
+
+          
+        </div>
+      </div>
+    
+      <div class="table-wrap">
+
+        <table class="data-table" id="tabla-inventario">
+
+          <thead>
+            <tr>
+              <th style="width: 40px;"><input type="checkbox" id="select-all-inventario"></th>
+
+              <th class_ANCHO="producto-nombre">Nombre</th>
+              <th class_ANCHO="producto-sku">SKU</th>
+              <th class_ANCHO="producto-categoria">Categoría</th>
+              <th class_ANCHO="producto-stock">Stock Actual</th>
+              <th class_ANCHO="producto-reposicion">Punto de Reposición</th>
+              <th class_ANCHO="producto-actualizacion">Última Actualización</th>
+            </tr>
+          </thead>
+
+          <tbody id="tbody-inventario">
+            {% for item in items_inventario %}
+            <tr data-inventario-id="{{ item.idinventario }}">
+
+              <td><input type="checkbox" class="seleccion-inventario"></td>
+
+              <td data-label="Producto">{{ item.producto.nombreproducto }}</td>
+              <td data-label="SKU">{{ item.producto.sku }}</td>
+              <td data-label="Categoría">{{ item.producto.categoria.nombrecategoria }}</td>
+              <td data-label="Stock Actual">
+                {% if item.stockactual <= 0 %}
+                  <span class="stock-badge stock-empty">{{ item.stockactual }} (Agotado)</span>
+                {% elif item.stockactual <= item.producto.puntoreposicion %}
+                  <span class="stock-badge stock-low">{{ item.stockactual }} (Bajo)</span>
+                {% else %}
+                  {{ item.stockactual }}
+                {% endif %}
+              </td>
+              <td data-label="Punto Reposición">{{ item.producto.puntoreposicion }}</td>
+              <td data-label="Última Actualización">{{ item.ultimaactualizacion|date:"d/m/Y H:i" }} hrs</td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6" class="empty-cell">No hay productos en el inventario.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+</div>
+
+<script src="{% static 'js/inventario.js' %}" defer></script>
+{% endblock %}

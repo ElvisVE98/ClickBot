@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Proveedores{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'styles/modulo_datatable.css' %}">
+  <link rel="stylesheet" href="{% static 'styles/Proveedores.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="content">
+
+  <div class="card card-modulo" id="card-proveedores" data-url-crear="{% url 'proveedor_crear' %}">
+    <div class="modulo-toolbar">
+      <h2 class="page-title">Proveedores</h2>
+      <div class="toolbar-actions">
+        <div class="search-wrapper">
+          <i class="fa-solid fa-search search-icon"></i>
+          <input id="busqueda-proveedor" type="text" placeholder="Buscar proveedor...">
+        </div>
+        <button id="btn-guardar-proveedor"  class="btn-accion-proveedor" type="button" title="Guardar">💾</button>
+        <button id="btn-agregar-proveedor"  class="btn-accion-proveedor" type="button" title="Agregar">➕</button>
+        <button id="btn-editar-proveedor"   class="btn-accion-proveedor" type="button" title="Modificar">✏️</button>
+        <button id="btn-cancelar-edicion"   class="btn-accion-proveedor" type="button" title="Cancelar" style="display:none;">❌</button>
+        <button id="btn-eliminar-proveedor" class="btn-accion-proveedor" type="button" title="Eliminar">🗑️</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table" id="tabla-proveedores">
+        <thead>
+          <tr>
+            <th class="col-check" style="width: 40px;"><input type="checkbox" id="select-all-proveedores"></th>
+
+            
+
+            
+            <th class="col-nombre">Nombre Proveedor</th>
+            <th class="col-contacto">Contacto</th>
+            <th class="col-telefono">Teléfono</th>
+            <th class="col-email">Email</th>
+            <th class="col-condiciones">Condiciones de Pago</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-proveedores">
+          {% for proveedor in proveedores %}
+            <tr data-id="{{ proveedor.idproveedor }}">
+              <td><input type="checkbox" class="seleccion-eliminar"></td>
+              <td>{{ proveedor.nombreproveedor }}</td>
+              <td>{{ proveedor.contacto|default_if_none:"" }}</td>
+              <td>{{ proveedor.telefono|default_if_none:"" }}</td>
+              <td>{{ proveedor.email|default_if_none:"" }}</td>
+              <td>{{ proveedor.condicionespago|default_if_none:"" }}</td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="6" class="empty-cell">No hay proveedores registrados</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

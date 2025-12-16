@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% block title %}Resumen{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'styles/inicio.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+{% endblock %}
+
+{% block content %}
+<div class="content dashboard">
+
+  <header class="page-header">
+    <h1>Dashboard Principal</h1>
+
+    <div class="dashboard-toolbar">
+      <div class="filter-toggle">
+        <button id="btn-filter-dia" class="toggle-btn active" data-mode="dia">Día</button>
+        <button id="btn-filter-mes" class="toggle-btn" data-mode="mes">Mes</button>
+      </div>
+
+      <input type="date" id="admin-dia-selector" class="date-selector">
+
+      <select id="admin-mes-selector" class="date-selector" style="display: none;">
+        {% for month in months %}
+            <option value="{{ month.value }}">{{ month.text }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-title" id="kpi-title-1">Total Ventas Día (Bruto)</span>
+        <span class="kpi-icon sales"><i class="fa-solid fa-dollar-sign"></i></span>
+      </div>
+      <div class="kpi-body">
+        <span class="kpi-value" id="kpi-total-ventas">Cargando...</span>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-title" id="kpi-title-2">N° Ventas Día</span>
+        <span class="kpi-icon providers"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+      </div>
+      <div class="kpi-body">
+        <span class="kpi-value" id="kpi-numero-ventas">Cargando...</span>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-title" id="kpi-title-3">Producto Estrella del Día</span>
+        <span class="kpi-icon products"><i class="fa-solid fa-star"></i></span>
+      </div>
+      <div class="kpi-body">
+        <span class="kpi-value kpi-product-name" id="kpi-top-producto">Cargando...</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-grid-new">
+    <div class="main-chart-container">
+      <div class="card">
+        <div class="card-header"><h3 id="chart-title-1">Ventas del Mes (Octubre)</h3></div>
+        <div class="card-body">
+          <canvas id="ventas-seis-meses-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="secondary-charts-container">
+      <div class="card">
+        <div class="card-header"><h3 id="chart-title-2">Productos Más Vendidos (Mes)</h3></div>
+        <div class="card-body">
+          <canvas id="top-productos-chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+{# CAMBIO: Ajuste de IDs y estructura para la predicción #}
+<div class="card shadow mb-4 mt-4">
+    <div class="header-flex">
+        <h6 id="chart-title-2">Predicción de Demanda (Próximos 30 días)</h6>
+        <div class="dropdown no-arrow">
+            <select class="control" id="selectorProductoPrediccion"> {# CAMBIO: ID del selector ajustado #}
+                <option value="">Selecciona un producto...</option>
+                {% for producto in productos %}
+                    <option value="{{ producto.idproducto }}">{{ producto.nombreproducto }}</option> {# CAMBIO: Idproducto a idproducto #}
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <div class="card-body">
+        {# Este div será el contenedor donde se mostrará el mensaje/resultado/gráfico de la predicción #}
+        <div id="resultadoPrediccion">
+            {# El contenido inicial será establecido por el JavaScript #}
+        </div>
+        {# El canvas para el gráfico, lo mostraremos/ocultaremos con JS si decides usarlo #}
+        <div class="chart-area" style="position: relative; height:400px; width:100%; display:none;"> {# CAMBIO: display:none por defecto #}
+            <canvas id="graficoPrediccionDemanda"></canvas>
+        </div>
+
+        {# --- RECOMENDACIÓN DE STOCK --- #}
+        <div id="recomendacionStockContainer" class="mt-4" style="display:none;">
+            {# Contenido de la recomendación de stock se cargará aquí #}
+        </div>
+        {# --- FIN NUEVO DIV --- #}
+    </div>
+</div>
+{# FIN CAMBIO #}
+
+</div> {# Cierra el div.content.dashboard #}
+
+
+
+
+{# CAMBIO: Mantener el script de inicio.js como estaba, pero después del script de predicción #}
+<script src="{% static 'js/inicio.js' %}" defer></script>
+<script src="{% static 'js/predicciones.js' %}" defer></script>
+{% endblock %}

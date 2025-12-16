@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %} {# <-- Importante asegurarse de que humanize esté cargado #}
+{% block title %}Historial de Ventas{% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'styles/historial_ventas.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content" id="historial-page">
+
+    <header class="page-header">
+        <h1>Historial de Ventas</h1>
+        <div class="page-header__actions">
+            
+        </div>
+    </header>
+
+    <div class="card">
+        <div class="card-header filter-toolbar">
+            <form id="filter-form" class="filter-form__grid">
+                <div class="filter-group">
+                    <label for="filtro-fecha-desde">Fecha Desde</label>
+                    <input type="date" id="filtro-fecha-desde" name="fecha_desde" class="form-control" value="{{ request.GET.fecha_desde }}">
+                </div>
+                <div class="filter-group">
+                    <label for="filtro-fecha-hasta">Fecha Hasta</label>
+                    <input type="date" id="filtro-fecha-hasta" name="fecha_hasta" class="form-control" value="{{ request.GET.fecha_hasta }}">
+                </div>
+                <div class="filter-group">
+                    <label for="filtro-metodo">Método de Pago</label>
+                    <select id="filtro-metodo" name="metodo_pago" class="form-control">
+                        <option value="">Todos</option>
+                        <option value="efectivo" {% if request.GET.metodo_pago == 'efectivo' %}selected{% endif %}>Efectivo</option>
+                        <option value="debito" {% if request.GET.metodo_pago == 'debito' %}selected{% endif %}>Débito</option>
+                        <option value="credito" {% if request.GET.metodo_pago == 'credito' %}selected{% endif %}>Crédito</option>
+                        <option value="transferencia" {% if request.GET.metodo_pago == 'transferencia' %}selected{% endif %}>Transferencia</option>
+                    </select>
+                </div>
+                <div class="filter-group filter-group--actions">
+                    <button type="submit" class="btn primary">Filtrar</button>
+                    <a href="{% url 'historial_ventas' %}" class="btn">Limpiar</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="data-table" id="tabla-historial">
+                    <thead>
+                        <tr>
+                            <th>ID Venta</th>
+                            <th>Fecha</th>
+                            <th>N° Productos</th>
+                            <th>Método de Pago</th>
+                            <th>Total (IVA Incl.)</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for venta in pagina_de_ventas %}
+                        <tr>
+                            <td class="venta-id">#{{ venta.idventas }}</td>
+                            <td>{{ venta.fechaventa|date:"d/m/Y" }}</td>
+                            <td>{{ venta.numero_productos }}</td>
+                            <td>{{ venta.get_idmetodo_display }}</td>
+                            
+                            <td class="total-amount">
+    ${{ venta.totalventa|floatformat:0|intcomma }}
+</td>
+
+                            <td>
+                                <button class="btn-ver-detalle" data-venta-id="{{ venta.idventas }}">Ver Detalle</button>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr class="empty-state">
+                            <td colspan="6">
+                                <div class="empty-state__content">
+                                    <p>No se encontraron ventas que coincidan con los filtros.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-footer pagination-container">
+            {% if pagina_de_ventas.has_other_pages %}
+            <nav class="pagination">
+                {% if pagina_de_ventas.has_previous %}
+                    <a href="?page=1&{{ request.GET.urlencode|cut:'page' }}" class="page-item">&laquo;</a>
+                    <a href="?page={{ pagina_de_ventas.previous_page_number }}&{{ request.GET.urlencode|cut:'page' }}" class="page-item">&lsaquo;</a>
+                {% endif %}
+                
+                <span class="page-item active">Página {{ pagina_de_ventas.number }} de {{ pagina_de_ventas.paginator.num_pages }}</span>
+                
+                {% if pagina_de_ventas.has_next %}
+                    <a href="?page={{ pagina_de_ventas.next_page_number }}&{{ request.GET.urlencode|cut:'page' }}" class="page-item">&rsaquo;</a>
+                    <a href="?page={{ pagina_de_ventas.paginator.num_pages }}&{{ request.GET.urlencode|cut:'page' }}" class="page-item">&raquo;</a>
+                {% endif %}
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="modal-detalle" id="modal-detalle">
+    </div>
+
+<script src="{% static 'js/historial_ventas.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,56 @@
+#contactModal .modal-content {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+#contactModal .modal-header {
+    background-color: #013b75; /* Azul Corporativo */
+    color: white;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+#contactModal .btn-close {
+    filter: invert(1); /* X blanca */
+}
+
+#contactModal .modal-body {
+    padding: 25px;
+    background-color: #f8f9fa;
+}
+
+/* Estilos de Inputs */
+#contactForm .form-control {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+#contactForm .form-control:focus {
+    border-color: #ff9900;
+    box-shadow: 0 0 0 0.2rem rgba(255, 153, 0, 0.25);
+}
+
+/* Botón Enviar */
+#sendContactBtn {
+    background-color: #ff9900; /* Naranja Corporativo */
+    border: none;
+    font-weight: bold;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+#sendContactBtn:hover {
+    background-color: #e68a00;
+}
+div.swal2-container {
+    z-index: 20000 !important; 
+}
+
+div.swal2-popup {
+    font-size: 1.1rem !important; 
+}

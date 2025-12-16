@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% block title %}Precios{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'styles/modulo_datatable.css' %}">
+  <link rel="stylesheet" href="{% static 'styles/precioproductos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content">
+
+  <div class="card card-modulo">
+    <div class="modulo-toolbar">
+      <h2 class="page-title">Lista de Precios</h2>
+      <div class="toolbar-actions">
+        <div class="search-wrapper">
+          <i class="fa-solid fa-search search-icon"></i>
+          <input id="busqueda-precios" type="text" placeholder="Buscar producto...">
+        </div>
+      </div>
+    </div>
+    
+    <div class="table-wrap">
+      <table class="data-table" id="tabla-precios">
+        <thead>
+          <tr>
+            <th class="col-producto-nombre">Producto</th>
+            <th class="col-producto-precio">Precio de Venta</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for producto in productos %}
+          <tr>
+            <td>{{ producto.nombreproducto }}</td>
+            <td class="price-cell">${{ producto.preciounitario|floatformat:0|intcomma }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="2" class="empty-cell">No hay productos para mostrar.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/precioproductos.js' %}" defer></script>
+{% endblock %}

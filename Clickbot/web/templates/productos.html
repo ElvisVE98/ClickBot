@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+{% load l10n %}
+{% block title %}Productos{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'styles/modulo_datatable.css' %}">
+  <link rel="stylesheet" href="{% static 'styles/productos.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="content">
+
+  <div class="card card-modulo" id="card-productos" data-url-crear="{% url 'productos_crear' %}">
+    <div class="modulo-toolbar">
+      <h2 class="page-title">Productos</h2>
+      <div class="toolbar-actions">
+        <div class="search-wrapper">
+          <i class="fa-solid fa-search search-icon"></i>
+          <input id="busqueda-producto" type="text" placeholder="Buscar producto..">
+        </div>
+        <button id="guardar-producto"  class="btn-accion" type="button" title="Guardar">💾</button>
+        <button id="agregar-producto"  class="btn-accion" type="button" title="Agregar">➕</button>
+        <button id="editar-productos"  class="btn-accion" type="button" title="Modificar">✏️</button>
+        <button id="cancelar-edicion"  class="btn-accion" type="button" title="Cancelar" style="display:none;">❌</button>
+        <button id="eliminar-productos" class="btn-accion" type="button" title="Eliminar">🗑️</button>
+      </div>
+    </div>
+
+
+
+    <div class="table-wrap">
+      <table class="data-table" id="tabla-productos">
+
+          <thead>
+            <tr>
+              <th class="col-check" style="width: 40px;"><input type="checkbox" id="select-all-productos"></th>
+
+              
+              
+              <th class="col-nombre">Nombre</th>
+              <th class="col-sku">SKU</th>
+              <th class="col-categoria">Categoría</th>
+              <th class="col-precio">Precio Unitario</th>
+              <th class="col-costo">Costo Unitario</th>
+              <th class="col-proveedor">Proveedor</th>
+              <th class="col-stock">Stock Actual</th>
+              <th class="col-reposicion">Punto Reposición</th>
+            </tr>
+          </thead>
+
+
+        <tbody id="tbody-productos">
+          {% for producto in productos %}
+          <tr>
+            <td data-label="Seleccionar"><input type="checkbox" class="seleccion-eliminar"></td>
+
+            <td data-label="Nombre" data-id="{{ producto.idproducto }}">{{ producto.nombreproducto }}</td>
+            <td data-label="SKU">{{ producto.sku }}</td>
+            <td data-label="Categoría">{{ producto.categoria.nombrecategoria }}</td>
+            <td data-label="Precio Unitario">${{ producto.preciounitario|floatformat:"0"|localize }}</td>
+            <td data-label="Costo Unitario">${{ producto.costounitario|floatformat:"0"|localize }}</td>
+            <td data-label="Proveedor">{{ producto.proveedor.nombreproveedor|default_if_none:"—" }}</td>
+            <td data-label="Stock Actual">{{ producto.inventario.stockactual|default:0 }}</td> 
+             
+            
+            <td data-label="Punto Reposición">{{ producto.puntoreposicion }}</td>
+            
+                       
+            
+            
+            
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="8" class="empty-cell">Sin productos</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    
+
+
+  </div>
+
+  <select id="tmpl-categorias" style="display:none;">
+    <option value="">-- Selecciona --</option>
+    {% for c in categorias %}
+      <option value="{{ c.idcategoria }}">{{ c.nombrecategoria }}</option>
+    {% endfor %}
+  </select>
+
+  <select id="tmpl-proveedores" style="display:none;">
+    <option value="">-- Selecciona --</option>
+    {% for p in proveedores %}
+      <option value="{{ p.idproveedor }}">{{ p.nombreproveedor }}</option>
+    {% endfor %}
+  </select>
+
+</div>
+<script src="{% static 'js/productos.js' %}" defer></script>
+{% endblock %}
