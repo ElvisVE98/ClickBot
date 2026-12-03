@@ -9,3 +9,4 @@ pandas
 prophet
 whitenoise
 gunicorn
+django-cors-headers

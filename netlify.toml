@@ -1,0 +1,22 @@
+# Frontend React (Vite) en Netlify; el backend Django vive en Railway.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # El frontend llama al backend a través de /backend (proxy de Netlify -> Railway),
+  # así las cookies de sesión quedan en el mismo dominio y el login funciona en todos los navegadores.
+  VITE_API_URL = "/backend"
+
+[[redirects]]
+  from = "/backend/*"
+  to = "https://clickbot-web-production.up.railway.app/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

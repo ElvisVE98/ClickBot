@@ -41,8 +41,8 @@ urlpatterns = [
     # -------- APIs opcionales para ventas --------
    
     path('api/ventas/guardar/', views.guardar_ventas, name='guardar_ventas'),
-    path('api/ventas/recientes/', views.ventas_recientes, name='ventas_recientes'),
-    path('api/ventas/recientes/', views.ventas_recientes, name='ventas_recientes'),
+    path('api/ventas/recientes/', views.ventas_recientes_resumen, name='ventas_recientes_resumen'),
+    path('api/ventas/recientes/detalle/', views.ventas_recientes_detalle, name='ventas_recientes_detalle'),
     path('api/ventas/detalle/<int:venta_id>/', views.venta_detalle, name='venta_detalle'),
 
     path('chatbot_query/', views.chatbot_query,name='chatbot_query'),

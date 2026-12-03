@@ -16,12 +16,19 @@ ALLOWED_HOSTS = [
     'localhost', 
     '92.113.32.154', 
     'clickbot.store', 
-    'www.clickbot.store'
+    'www.clickbot.store',
+    '.up.railway.app',
 ]
+
+env_hosts = os.getenv("ALLOWED_HOSTS")
+if env_hosts:
+    ALLOWED_HOSTS.extend([host.strip() for host in env_hosts.split(",") if host.strip()])
 
 CSRF_TRUSTED_ORIGINS = [
     'https://clickbot.store',
     'https://www.clickbot.store',
+    'https://*.up.railway.app',
+    'https://*.netlify.app',
     ]
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
@@ -37,7 +44,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.humanize",
-    "api",
+    "corsheaders",
     "web",
 ]
 
@@ -45,6 +52,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -111,7 +119,7 @@ LOGIN_REDIRECT_URL = 'inicio'
 LOGOUT_REDIRECT_URL = '/'
 
 # --- Configuración de Correo (Hostinger SMTP) ---
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_BACKEND = 'web.services.email_backend.BypassedSSLEmailBackend'
 EMAIL_HOST = 'smtp.hostinger.com'
 EMAIL_PORT = 465
 EMAIL_USE_SSL = True
@@ -120,3 +128,15 @@ EMAIL_USE_TLS = False
 # Credenciales leídas desde el .env
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
+
+# --- Configuración de CORS ---
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+    "http://localhost:5175",
+    "http://127.0.0.1:5175",
+]
+CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOWED_ORIGIN_REGEXES = [r"^https://.*\.netlify\.app$"]

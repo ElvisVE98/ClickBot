@@ -49,21 +49,6 @@ class Producto(models.Model):
         return self.nombreproducto
     
 
-class Inventario(models.Model):
-    idinventario = models.AutoField(primary_key=True, db_column='idinventario')
-    producto = models.OneToOneField(
-        Producto,
-        on_delete=models.CASCADE,
-        db_column='idproducto' 
-    )
-    stockactual = models.IntegerField(default=0, db_column='stockactual')   
-    ultimaactualizacion = models.DateTimeField(auto_now=True, db_column='ultimaactualizacion')
-    class Meta:
-        managed = False  
-        db_table = 'inventario'
-    def __str__(self):
-        return f"Stock de {self.producto.nombreproducto}: {self.stockactual}"
-
 
 # ===============================================
 # MODELOS DE VENTAS 
@@ -147,8 +132,7 @@ class Inventario(models.Model):
         related_name='inventario'
     )
     stockactual = models.IntegerField(default=0, db_column='stockactual')
-
-    ultimaactualizacion = models.DateTimeField(db_column='ultimaactualizacion')
+    ultimaactualizacion = models.DateTimeField(auto_now=True, db_column='ultimaactualizacion')
 
     class Meta:
         managed = False  
