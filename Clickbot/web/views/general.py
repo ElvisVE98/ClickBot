@@ -147,10 +147,6 @@ def inicio(request):
 
 
 def clientes(request):
-    return render(request, 'clientes.html')
-
-
-def clientes(request):
     proveedores = Proveedor.objects.all().order_by('nombreproveedor')
     
     if _wants_json(request):
