@@ -15,13 +15,15 @@ ALLOWED_HOSTS = [
     '127.0.0.1', 
     'localhost', 
     '92.113.32.154', 
-    'clickbot.store', 
-    'www.clickbot.store'
+    'clickbot.store',
+    'www.clickbot.store',
+    '.up.railway.app',
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     'https://clickbot.store',
     'https://www.clickbot.store',
+    'https://*.up.railway.app',
     ]
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
